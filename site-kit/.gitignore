@@ -1,0 +1,9 @@
+work/*
+!work/glt/
+dist/*
+!dist/glt/
+.env
+.env.local
+node_modules/
+.DS_Store
+stock/
