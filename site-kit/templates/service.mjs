@@ -109,7 +109,7 @@ export const page = (c) => {
   <div class="nav-main">
     <a class="brand" href="#top" aria-label="GLT Heating & Cooling, home">${logoSVG('brand-logo')}<span class="brand-sub">Heating<br>&amp; Cooling</span></a>
     <div class="nav-links">
-      <a href="#worries">Why GLT</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#plus">Advantage Plus</a><a href="#contact">Contact</a>
+      <a href="#worries">Why GLT</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#plus">Advantage Plus</a><a href="#visit">Locations</a><a href="#contact">Contact</a>
     </div>
     <div class="nav-cta">
       <a class="nav-phone" href="tel:${c.tel}">${I.phone}<span>${c.phone}</span></a>
@@ -335,6 +335,31 @@ export const page = (c) => {
       <p class="book-note">No heat right now? Don’t wait on email. Call <a href="tel:${c.tel}">${c.phone}</a>.</p>
       <div class="book-done" role="status"><b>Almost done.</b> Your email app has the request ready to send to ${c.email}. Or skip it and call ${c.phone}.</div>
     </form>
+  </div>
+</section>
+
+<!-- ============ MAP ============ -->
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="lab">${c.visit.lab}</p><h2 class="h-xl" data-split>${c.visit.h}</h2></div>
+      <p class="sec-p" data-reveal>${c.visit.p}</p>
+    </div>
+    <div class="visit-grid" data-reveal>
+      <div class="visit-list" role="tablist" aria-label="GLT locations">
+        ${c.locations.map((l, i) => `<button class="vloc${i ? '' : ' on'}" role="tab" aria-selected="${i ? 'false' : 'true'}" data-i="${i}">
+          <span class="vloc-top"><span class="vloc-n">${String(i + 1).padStart(2, '0')}</span><b>${l.city}</b><span class="vloc-r">${l.rating} ★</span></span>
+          <span class="vloc-a">${I.pin}${l.addr}, ${l.city}, MB</span>
+          <span class="vloc-h">${I.clock}${c.hours} · ${c.emergency}</span>
+        </button>`).join('')}
+        <a class="btn btn-ember wide vdir" href="${c.locations[0].map}" target="_blank" rel="noopener">Get directions${I.arrow}</a>
+      </div>
+      <div class="map-frame">
+        ${c.locations.map((l, i) => `<iframe class="${i ? '' : 'on'}" title="Map of GLT Heating & Cooling, ${l.city}" data-src="https://maps.google.com/maps?q=${encodeURIComponent(l.embed)}&z=15&output=embed" data-dir="${l.map}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`).join('')}
+        <div class="map-tint" aria-hidden="true"></div>
+        <div class="map-tag" aria-hidden="true">${logoSVG('map-logo')}<span class="map-city">${c.locations[0].city}</span></div>
+      </div>
+    </div>
   </div>
 </section>
 </main>

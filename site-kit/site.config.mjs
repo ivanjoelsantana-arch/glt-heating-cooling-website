@@ -35,8 +35,8 @@ export default {
   hours: 'Mon to Fri, 8 am to 4:30 pm',
   emergency: 'After-hours emergency service 24/7',
   locations: [
-    { city: 'Winnipeg', addr: '601 Lagimodiere Blvd, Unit 7', rating: '4.7', count: '350+', map: 'https://www.google.com/maps/search/?api=1&query=GLT+Heating+%26+Cooling+601+Lagimodiere+Blvd+Winnipeg' },
-    { city: 'Steinbach', addr: '70 PTH 12N, Unit B', rating: '4.8', count: '180+', map: 'https://www.google.com/maps/search/?api=1&query=GLT+Heating+and+Cooling+70+PTH+12N+Steinbach' },
+    { city: 'Winnipeg', addr: '601 Lagimodiere Blvd, Unit 7', rating: '4.7', count: '350+', map: 'https://www.google.com/maps/search/?api=1&query=GLT+Heating+%26+Cooling+601+Lagimodiere+Blvd+Winnipeg', embed: 'GLT Heating & Cooling, 601 Lagimodiere Blvd, Winnipeg, MB' },
+    { city: 'Steinbach', addr: '70 PTH 12N, Unit B', rating: '4.8', count: '180+', map: 'https://www.google.com/maps/search/?api=1&query=GLT+Heating+and+Cooling+70+PTH+12N+Steinbach', embed: '49.5380877,-96.6894669' },
   ],
   social: {
     facebook: 'https://www.facebook.com/gltservice/',
@@ -206,6 +206,9 @@ export default {
     { n: 'Ian M.', where: 'Winnipeg', s: 5, q: 'GLT installed and have maintained our furnace and heat pump for 16 years and we have been very happy with the professionalism and high quality of service.' },
   ],
   reviewsLink: 'https://www.google.com/maps/search/GLT+Heating+%26+Cooling+Manitoba',
+
+  // ---- map ----
+  visit: { lab: 'Find us', h: 'Two shops. <em>One standard.</em>', p: 'Drop by, ask a question, or just put a face to the name. Same team and the same standards in Winnipeg and Steinbach.' },
 
   // ---- close ----
   close: {

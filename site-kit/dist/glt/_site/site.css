@@ -236,7 +236,7 @@ html.is-booting{overflow:hidden}
 .verdict p{font-size:19px;color:var(--coal-dim);margin:24px auto 34px;max-width:46ch}
 
 /* ---------- PEOPLE ---------- */
-.people{position:relative;overflow:hidden;min-height:110vh;display:flex;flex-direction:column;justify-content:center;padding:clamp(120px,18vh,200px) 0 0;isolation:isolate}
+.people{position:relative;overflow:hidden;min-height:110vh;min-height:110svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(120px,18vh,200px) 0 0;isolation:isolate}
 .people-media{position:absolute;inset:0;z-index:-1}
 .people-media img{width:100%;height:118%;object-fit:cover;object-position:50% 50%;filter:saturate(.85)}
 .people-media::after{content:"";position:absolute;inset:0;background:
@@ -438,3 +438,49 @@ a.loc:hover{border-color:var(--ember)}
 
 /* engine nav scrim: same transparent mix, in srgb so WebKit keeps the hue */
 nav::before{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 68%,transparent),transparent)}
+
+/* ---------- touch screens: drop the effects that make WebKit repaint the whole page on every scroll frame ---------- */
+@media (hover:none),(pointer:coarse){
+  .grain,.grade{display:none!important}
+  .hero-mesh{animation:none}
+  .people-media img{height:100%}
+  .nav.solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in srgb,var(--night) 96%,transparent)}
+  .thermo,.callbar{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .callbar{background:color-mix(in srgb,var(--night) 97%,transparent)}
+  .rc-track{backface-visibility:hidden}
+  .w-frame img{transition:opacity .8s}
+}
+
+/* ---------- MAP ---------- */
+.visit{position:relative;background:var(--night2);padding:clamp(100px,14vh,160px) 0;border-top:1px solid color-mix(in srgb,var(--snow) 7%,transparent)}
+.visit-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:18px;align-items:stretch}
+.visit-list{display:flex;flex-direction:column;gap:12px}
+.vloc{display:flex;flex-direction:column;gap:12px;text-align:left;padding:22px;border-radius:20px;border:1px solid color-mix(in srgb,var(--snow) 10%,transparent);background:color-mix(in srgb,var(--snow) 3%,transparent);transition:border-color .35s,background .35s}
+.vloc:hover{border-color:color-mix(in srgb,var(--snow) 24%,transparent)}
+.vloc.on{border-color:var(--ember);background:color-mix(in srgb,var(--ember) 8%,transparent)}
+.vloc-top{display:flex;align-items:center;gap:12px}
+.vloc-top b{font-size:24px;font-weight:620;font-stretch:108%;letter-spacing:-.03em;flex:1}
+.vloc-n{font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--snow-dim)}
+.vloc.on .vloc-n{color:var(--ember)}
+.vloc-r{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--snow) 8%,transparent);color:var(--ember)}
+.vloc-a,.vloc-h{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45;color:var(--snow-dim)}
+.vloc-a{color:var(--snow)}
+.vloc svg{width:18px;height:18px;color:var(--ember);flex:none;margin-top:1px}
+.vdir{margin-top:auto}
+.map-frame{position:relative;min-height:clamp(380px,56vh,560px);border-radius:24px;overflow:hidden;background:var(--night3);border:1px solid color-mix(in srgb,var(--snow) 10%,transparent);box-shadow:0 50px 90px -50px oklch(0.05 0.03 254 / .9)}
+.map-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s;filter:invert(.92) hue-rotate(185deg) saturate(.55) brightness(.92) contrast(1.05)}
+.map-frame iframe.on{opacity:1;visibility:visible}
+.map-tint{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--snow) 6%,transparent),inset 0 0 80px color-mix(in srgb,var(--night) 55%,transparent)}
+.map-tag{position:absolute;right:18px;top:18px;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 14px;border-radius:14px;background:var(--night);border:1px solid color-mix(in srgb,var(--snow) 12%,transparent);pointer-events:none}
+.map-logo{height:18px;width:auto;fill:var(--blue-lit)}
+.map-city{font-size:12px;font-weight:600;font-stretch:118%;letter-spacing:.18em;text-transform:uppercase;padding-left:12px;border-left:1px solid color-mix(in srgb,var(--snow) 18%,transparent)}
+@media (max-width:900px){
+  .visit-grid{grid-template-columns:1fr}
+  .map-frame{min-height:420px;order:-1}
+  .visit-list{display:grid;grid-template-columns:1fr 1fr}
+  .vdir{grid-column:1/-1}
+}
+@media (max-width:620px){
+  .visit-list{grid-template-columns:1fr}
+  .map-frame{min-height:340px}
+}

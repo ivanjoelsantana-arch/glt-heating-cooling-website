@@ -7,6 +7,7 @@
   const hasGSAP = !!(window.gsap && window.ScrollTrigger);
   const $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
   const lenis = () => window.__lenis;
+  if (hasGSAP) ScrollTrigger.config({ ignoreMobileResize: true });
   const store = {
     get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} },
@@ -140,7 +141,7 @@
     const h = $('.hero'); if (!h) return;
     const fl = snow($('.hero-snow', h), { count: fine ? 110 : 50 });
     new IntersectionObserver(([e]) => e.isIntersecting ? fl.start() : fl.stop()).observe(h);
-    if (!hasGSAP || reduce || innerWidth < 900) return;
+    if (!hasGSAP || reduce || !fine || innerWidth < 900) return;
     gsap.to('.card-main', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: h, start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('.card-van', { yPercent: 22, ease: 'none', scrollTrigger: { trigger: h, start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('.hero-copy', { yPercent: 12, opacity: .2, ease: 'none', scrollTrigger: { trigger: h, start: 'top top', end: 'bottom top', scrub: true } });
@@ -180,7 +181,7 @@
 
   /* ---------------- people band parallax ---------------- */
   function people() {
-    const s = $('.people'); if (!s || !hasGSAP || reduce) return;
+    const s = $('.people'); if (!s || !hasGSAP || reduce || !fine) return;
     gsap.fromTo('.people-media img', { yPercent: -12, scale: 1.08 }, { yPercent: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: s, start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.fromTo('.contact-media img', { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.02, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'bottom top', scrub: true } });
   }
@@ -222,7 +223,7 @@
         else if (!hover && t > idle && visible) x += AUTO * dt;
       }
       wrap();
-      track.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
+      track.style.transform = `translate3d(${fine ? x.toFixed(2) : Math.round(x)}px,0,0)`;
       requestAnimationFrame(tick);
     })(last);
 
@@ -268,6 +269,22 @@
     });
   }
 
-  nav(); hero(); counters(); worries(); people(); services(); carousel(); form();
+  /* ---------------- map: lazy-load the embed, switch between locations ---------------- */
+  function map() {
+    const sec = $('.visit'); if (!sec) return;
+    const frames = $$('.map-frame iframe'), tabs = $$('.vloc'), dir = $('.vdir'), city = $('.map-city');
+    const load = (f) => { if (f && !f.getAttribute('src')) f.setAttribute('src', f.dataset.src); };
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { load(frames[0]); io.disconnect(); } }, { rootMargin: '600px 0px' });
+    io.observe(sec);
+    tabs.forEach((t, i) => t.addEventListener('click', () => {
+      load(frames[i]);
+      tabs.forEach((x, k) => { x.classList.toggle('on', k === i); x.setAttribute('aria-selected', String(k === i)); });
+      frames.forEach((f, k) => f.classList.toggle('on', k === i));
+      if (dir) dir.href = frames[i].dataset.dir;
+      if (city) city.textContent = t.querySelector('b').textContent;
+    }));
+  }
+
+  nav(); hero(); counters(); worries(); people(); services(); carousel(); form(); map();
   boot();
 })();
